@@ -1,0 +1,29 @@
+---
+label: 'Linking to a paragraph on a page'
+top_level: true
+---
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Link straight to a paragraph, for example from a jump menu at the top of the page or from a share button.{% endtrans %}</p>
+<h2>{% trans %}Choosing the link of a paragraph{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}Edit the page and open the paragraph.{% endtrans %}</li>
+  <li>{% trans %}Enter a short text in the jump nav heading field, such as <em>About us</em>. If the paragraph type does not have this field, a site builder can add a text field with the machine name <em>field_jump_nav_heading</em>.{% endtrans %}</li>
+  <li>{% trans %}Save the page. The link is the address of the page followed by <em>#about-us</em>.{% endtrans %}</li>
+</ol>
+<p>{% trans %}Use each heading only once on a page: a link goes to the first paragraph with that heading. If you change the heading, existing links to the paragraph open the page but no longer jump to it.{% endtrans %}</p>
+<p>{% trans %}Without a heading, the ID is <em>jump_</em> followed by the first eight characters of the paragraph's UUID.{% endtrans %}</p>
+<h2>{% trans %}Using the link in a template{% endtrans %}</h2>
+<p>{% trans %}Paragraph templates must print <em>attributes</em>, which holds the ID. They can also use these variables:{% endtrans %}</p>
+<dl>
+  <dt>dom_id</dt>
+  <dd>{% trans %}The ID, without the number sign.{% endtrans %}</dd>
+  <dt>local_path</dt>
+  <dd>{% trans %}The path of the page the paragraph is on.{% endtrans %}</dd>
+  <dt>share_path</dt>
+  <dd>{% trans %}The path of the page, with the ID.{% endtrans %}</dd>
+  <dt>share_title</dt>
+  <dd>{% trans %}The title of the page.{% endtrans %}</dd>
+  <dt>depth</dt>
+  <dd>{% trans %}How deeply the paragraph is nested. It is 1 for a paragraph directly on the page.{% endtrans %}</dd>
+</dl>
+<p>{% trans %}All of these except <em>dom_id</em> can be missing, for example in a preview of a page that has not been saved.{% endtrans %}</p>
