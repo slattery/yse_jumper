@@ -1,0 +1,7 @@
+name: 'YSE Jumper test'
+type: module
+description: 'Records the template variables of rendered paragraphs.'
+package: Testing
+core_version_requirement: ^11.5
+dependencies:
+  - yse_jumper:yse_jumper
