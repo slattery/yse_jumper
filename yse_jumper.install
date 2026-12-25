@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the YSE Jumper module.
+ */
+
+/**
+ * Remove the settings, which had no effect since the tokens were removed.
+ */
+function yse_jumper_update_11001(): void {
+  \Drupal::configFactory()->getEditable('yse_jumper.settings')->delete();
+}
