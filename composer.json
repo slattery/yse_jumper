@@ -1,6 +1,11 @@
 {
   "name": "slattery/yse_jumper",
-  "description": "Support jump nav for paragraphs",
+  "description": "Adds an ID, a jump nav heading and the path of the page to paragraphs, for use in templates.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.5",
+    "drupal/paragraphs": "^1.23"
+  }
 }

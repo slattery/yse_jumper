@@ -1,10 +1,9 @@
----
-configure: yse_jumper.form
-core_version_requirement: '^8.7.7 || ^9 || ^10'
-dependencies:
-  - drupal:help
-description: 'Support jump nav for paragraphs.'
 name: 'YSE Jumper'
-package: 'YSE Contrib'
 type: module
-version: v1.4.5
+description: 'Adds an ID, a jump nav heading and the path of the page to paragraphs, for use in templates.'
+package: 'YSE Contrib'
+version: v3.0.0
+core_version_requirement: ^11.5
+configure: yse_jumper.form
+dependencies:
+  - paragraphs:paragraphs
