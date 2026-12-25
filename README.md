@@ -1,48 +1,80 @@
 # YSE Jumper
 
-Support for jump nav using paragraphs.  Looks for the presence of a the
-'field_jump_nav_heading' field.   If we do not find a string in that field,
-we use the first group of the uuid prefixed with the string 'jump_'.  We use
-uuid in case we expect a URL to work on different sites via Entity Share. If
-a paragraph is imported using ome other method, this value might not travel!
-We prefix the calculated anchor so we do not run afoul of the HTML standard,
-which does not want leading numerals in a DOM id.
+## Introduction
 
+This module gives each paragraph an ID to link to, and gives paragraph templates
+the path of the page the paragraph is on. A theme can use these for a jump menu
+or a share button.
 
+The ID is made from the paragraph's jump nav heading, if it has one: *About us*
+becomes `about-us`. Otherwise it is `jump_` and the first part of the UUID, such
+as `jump_9e961c17`. The UUID stays the same when content is copied to another
+site with Entity Share, but may not with other ways of importing.
 
-## Tokens
+## Requirements
 
-THESE ARE PHASED OUT in favor of preprocessing variables for twig, as we
-don't use the tokens outside of the paragraph context.  If these become
-necessary for solr indexing in a token_field_value swap we will restore them.
+- Drupal 11.5 or later
+- PHP 8.3 or later
+- [Paragraphs](https://www.drupal.org/project/paragraphs) 1.23 or later
 
-## Twig variables
+It also works with Paragraphs Library, and with
+[YSE Paragraphs Promoter](https://github.com/slattery/yse_paragraphs_promoter),
+but does not need them. Sites on Drupal 10 should stay on version 2.0.
 
+## Installation
 
-    - ['jump-nav-heading'] sanitized text if exists;
-      - also stored in ['attributes']['data-jump-nav-heading']
-    - ['dom_id'] sanitized text or hex segment, no octothorpe
-      - also stored in ['attributes']['id']
-    - ['local_path'] is the top level node canonical path
-    - ['share_path'] is local_path . '#' . dom_id
-    - ['depth'] is the number of nested levels climbed by _find_ceiling()
+Install as you would any custom Drupal module. If this repository is listed in
+your project's `composer.json`:
 
-## preprocess_paragraphs
+```bash
+composer require slattery/yse_jumper:^3.0
+drush pm:install yse_jumper
+```
 
-We look for the field_jump_nav_heading field, and then place the hex or slug
-as above into the attributes array as 'id' for DOM id.
+When updating from version 2, run the database updates and export your
+configuration. The settings page at `/admin/config/development/yse-jumper` is
+gone, and an update removes its settings. They had no effect since the tokens
+were replaced by template variables.
 
-## Config
+## Configuration
 
-The field name of 'field_jump_nav_heading' is hardcoded as of now.
+There are no settings. To let editors choose the ID, add a text field with the
+machine name `field_jump_nav_heading` to the paragraph type.
 
-To cut down a little on pathseeking, we keep an array of node bundles in the config
-under 'selected_nodebundles'
+Paragraph templates must print `{{ attributes }}`, which holds:
 
-Right now we are running under the assumption that a paragraph needs the field
-'field_jump_nav_heading' to be present the bundle fieldlist for the path token
-lookup and value copy. In the future we will add a bundle selection form.
+| Attribute | Value |
+|---|---|
+| `id` | The ID, unless other code has already set one |
+| `data-jump-nav-heading` | The jump nav heading, if there is one |
 
-## yse_paragraphs_promoter
+They can also use these variables:
 
-This module has awareness of yse_paragraphs_promoter but can run without it.
+| Variable | Value |
+|---|---|
+| `dom_id` | The ID, without `#`. Missing if other code has set the ID. |
+| `jump-nav-heading` | The heading, if there is one. Because of the hyphens, write `{{ _context['jump-nav-heading'] }}`. |
+| `local_path` | The path of the page |
+| `share_path` | The path of the page, with `#` and the ID |
+| `share_title` | The title of the page |
+| `depth` | 1 for a paragraph directly on the page, 2 for one inside that. A library item or another node in between adds more than 1. |
+
+Good to know:
+
+- If a paragraph is in a library item, or in a node shown inside another node,
+  the page is the outermost node.
+- There is no page, so no path, title or depth, for paragraphs that are in a
+  library item viewed by itself, in a new node that is being previewed, embedded
+  in text, or not in a node at all.
+- If there is no page and YSE Paragraphs Promoter is installed, `share_path` and
+  `share_title` come from the node that promoted the library item.
+- Two paragraphs on a page with the same heading get the same ID. Links go to
+  the first one.
+- Paragraphs of the type `layout_section` are left alone.
+
+With the core Help module installed, see also
+`/admin/help/topic/yse_jumper.jump_links`.
+
+## Maintainers
+
+- [slattery](https://github.com/slattery)
