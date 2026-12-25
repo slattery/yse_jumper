@@ -111,7 +111,8 @@ function _find_summit_node($paragraph, $steps = 1) {
 }
 
 function _climb($object, $steps) {
-  if ($object instanceof \Drupal\entity_embed\Entity\EntityEmbedFakeEntity) {
+  // The parent may be missing, or not saved yet.
+  if (!$object || $object instanceof \Drupal\entity_embed\Entity\EntityEmbedFakeEntity) {
     return [NULL, NULL];
   }
   //EntityReferenceItem does not have hasField so mere failure does not help
@@ -138,7 +139,8 @@ function _climb($object, $steps) {
       //promoter expected to handle this, so we can exit
       return [NULL, NULL];
     }
-    return [$object, $steps];
+    // A new node, shown in a preview, has no path yet.
+    return $object->isNew() ? [NULL, NULL] : [$object, $steps];
   }
   return [NULL, NULL];
 }
